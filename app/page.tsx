@@ -15,14 +15,15 @@ import { LocationSection } from '@/components/LocationSection';
 import { Footer } from '@/components/Footer';
 import { JoinModal } from '@/components/JoinModal';
 
+/* ── Countdown Banner ─────────────────────────────────── */
 function CountdownBanner() {
-  const target = new Date('2025-08-15T19:00:00').getTime();
-  const [time, setTime] = useState({ d: 0, h: 0, m: 0, s: 0 });
+  const TARGET = new Date('2025-08-15T19:00:00').getTime();
+  const [t, setT] = useState({ d: 0, h: 0, m: 0, s: 0 });
 
   useEffect(() => {
     const tick = () => {
-      const diff = Math.max(0, target - Date.now());
-      setTime({
+      const diff = Math.max(0, TARGET - Date.now());
+      setT({
         d: Math.floor(diff / 86400000),
         h: Math.floor((diff % 86400000) / 3600000),
         m: Math.floor((diff % 3600000) / 60000),
@@ -36,66 +37,130 @@ function CountdownBanner() {
 
   const pad = (n: number) => String(n).padStart(2, '0');
 
+  const units = [
+    { v: pad(t.d), l: 'DAYS' },
+    { v: pad(t.h), l: 'HRS' },
+    { v: pad(t.m), l: 'MIN' },
+    { v: pad(t.s), l: 'SEC' },
+  ];
+
   return (
     <div style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-      height: '40px',
-      background: 'rgba(5,5,5,0.92)',
+      background: 'rgba(5,5,5,0.95)',
       backdropFilter: 'blur(20px)',
       borderBottom: '1px solid rgba(255,0,51,0.2)',
-      display: 'flex', alignItems: 'center',
-      justifyContent: 'center', gap: '16px',
-      padding: '0 16px',
+      height: '44px',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 'clamp(8px, 2vw, 20px)',
+      padding: '0 clamp(8px, 3vw, 24px)',
       overflow: 'hidden',
     }}>
+      {/* Live dot + label */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
         <div style={{
           width: '6px', height: '6px', borderRadius: '50%',
-          background: '#FF0033', boxShadow: '0 0 6px #FF0033',
+          background: '#FF0033', flexShrink: 0,
           animation: 'livePulse 1.5s ease-in-out infinite',
-          flexShrink: 0,
         }} />
         <span style={{
-          color: '#FF0033', fontSize: '9px', fontWeight: 700,
-          letterSpacing: '2px', whiteSpace: 'nowrap',
-        }}>NEXT FIGHT NIGHT</span>
+          color: '#FF0033',
+          fontSize: 'clamp(7px, 1.5vw, 10px)',
+          fontWeight: 700,
+          letterSpacing: 'clamp(1px, 0.3vw, 3px)',
+          whiteSpace: 'nowrap',
+        }}>
+          FIGHT NIGHT
+        </span>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '2px', flexShrink: 0 }}>
-        {[
-          { v: pad(time.d), l: 'D' },
-          { v: pad(time.h), l: 'H' },
-          { v: pad(time.m), l: 'M' },
-          { v: pad(time.s), l: 'S' },
-        ].map(({ v, l }, i) => (
-          <div key={l} style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
-            <div style={{ textAlign: 'center', minWidth: '28px' }}>
+      {/* Divider */}
+      <div style={{ width: '1px', height: '16px', background: 'rgba(255,0,51,0.25)', flexShrink: 0 }} />
+
+      {/* Timer — properly aligned */}
+      <div style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '2px',
+        flexShrink: 0,
+      }}>
+        {units.map(({ v, l }, i) => (
+          <div key={l} style={{ display: 'flex', alignItems: 'center' }}>
+            {/* Digit block */}
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              width: 'clamp(28px, 5vw, 40px)',
+            }}>
               <AnimatePresence mode="popLayout">
-                <motion.span key={v}
-                  initial={{ y: -6, opacity: 0 }}
+                <motion.span
+                  key={v}
+                  initial={{ y: -8, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: 6, opacity: 0 }}
+                  exit={{ y: 8, opacity: 0 }}
                   transition={{ duration: 0.15 }}
                   style={{
                     fontFamily: 'Bebas Neue, Impact, sans-serif',
-                    fontSize: '15px', color: 'white', lineHeight: 1, display: 'block',
-                  }}>
+                    fontSize: 'clamp(14px, 2.5vw, 20px)',
+                    color: 'white',
+                    lineHeight: 1,
+                    display: 'block',
+                    textAlign: 'center',
+                  }}
+                >
                   {v}
                 </motion.span>
               </AnimatePresence>
-              <span style={{ fontSize: '6px', color: '#6b7280', letterSpacing: '1px' }}>{l}</span>
+              <span style={{
+                fontSize: 'clamp(5px, 1vw, 7px)',
+                color: '#6b7280',
+                letterSpacing: '0.5px',
+                marginTop: '1px',
+                textAlign: 'center',
+                display: 'block',
+              }}>
+                {l}
+              </span>
             </div>
-            {i < 3 && <span style={{ color: '#FF0033', fontSize: '12px', fontWeight: 700, marginBottom: '8px', opacity: 0.7 }}>:</span>}
+
+            {/* Colon separator — vertically centered with digit */}
+            {i < 3 && (
+              <span style={{
+                color: '#FF0033',
+                fontSize: 'clamp(12px, 2vw, 18px)',
+                fontWeight: 700,
+                lineHeight: 1,
+                padding: '0 clamp(1px, 0.3vw, 3px)',
+                marginBottom: '8px',
+                display: 'inline-block',
+                flexShrink: 0,
+              }}>:</span>
+            )}
           </div>
         ))}
       </div>
 
+      {/* Divider */}
+      <div style={{ width: '1px', height: '16px', background: 'rgba(255,0,51,0.25)', flexShrink: 0 }} />
+
+      {/* CTA */}
       <a href="#schedule" style={{
         background: 'linear-gradient(135deg, #FF0033, #cc0000)',
-        padding: '4px 10px', borderRadius: '4px',
-        color: 'white', fontSize: '8px', fontWeight: 700,
-        letterSpacing: '1px', textDecoration: 'none',
-        flexShrink: 0, whiteSpace: 'nowrap',
+        padding: 'clamp(3px, 0.5vw, 5px) clamp(8px, 1.5vw, 14px)',
+        borderRadius: '5px',
+        color: 'white',
+        fontSize: 'clamp(7px, 1.2vw, 9px)',
+        fontWeight: 700,
+        letterSpacing: 'clamp(1px, 0.2vw, 2px)',
+        textDecoration: 'none',
+        flexShrink: 0,
+        whiteSpace: 'nowrap',
+        minHeight: '24px',
+        display: 'flex',
+        alignItems: 'center',
       }}>
         TICKETS
       </a>
@@ -103,6 +168,7 @@ function CountdownBanner() {
   );
 }
 
+/* ── Page ─────────────────────────────────────────────── */
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -110,7 +176,7 @@ export default function Home() {
     <>
       <LoadingScreen />
       <CountdownBanner />
-      <main style={{ background: '#050505', minHeight: '100vh', paddingTop: '40px' }}>
+      <main style={{ background: '#050505', minHeight: '100vh', paddingTop: '44px' }}>
         <Navbar onJoinClick={() => setModalOpen(true)} />
         <HeroSection onJoinClick={() => setModalOpen(true)} />
         <StatsSection />
