@@ -112,4 +112,34 @@ body { background: #030303; color: #ffffff; overflow-x: hidden; font-family: 'In
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+* { box-sizing: border-box; }
 
+@media (max-width: 768px) {
+  .desktop-nav { display: none !important; }
+  .mobile-menu-btn { display: flex !important; }
+  .hero-grid { grid-template-columns: 1fr !important; }
+  .hero-carousel { display: none !important; }
+  .hero-title { font-size: clamp(48px, 12vw, 80px) !important; }
+  .section-padding { padding: 60px 16px !important; }
+  .two-col { grid-template-columns: 1fr !important; }
+  .four-col { grid-template-columns: 1fr 1fr !important; }
+  .three-col { grid-template-columns: 1fr !important; }
+  .fight-card-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
+  .fighter-img { height: 260px !important; }
+  .stats-grid { grid-template-columns: 1fr 1fr !important; }
+  .footer-grid { grid-template-columns: 1fr !important; }
+  .map-height { height: 280px !important; }
+  .countdown-mobile { gap: 8px !important; font-size: 8px !important; }
+  .hide-on-mobile { display: none !important; }
+}
+
+@media (max-width: 480px) {
+  .four-col { grid-template-columns: 1fr !important; }
+  .stats-grid { grid-template-columns: 1fr 1fr !important; }
+  .pricing-grid { grid-template-columns: 1fr !important; }
+}
+
+@media (min-width: 769px) {
+  .mobile-menu-btn { display: none !important; }
+  .desktop-nav { display: flex !important; }
+}
