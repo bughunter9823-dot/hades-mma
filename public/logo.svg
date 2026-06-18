@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160">
+  <!-- Background -->
+  <rect width="400" height="160" fill="#050505"/>
+  
+  <!-- HELMET SYMBOL -->
+  <!-- Outer shield shape -->
+  <path d="M 80 15 L 120 15 L 135 25 L 135 75 L 100 110 L 65 75 L 65 25 Z" 
+        fill="#050505" stroke="#FF0033" stroke-width="2.5"/>
+  
+  <!-- Helmet top dome -->
+  <path d="M 72 42 L 72 28 Q 72 20 80 18 L 120 18 Q 128 20 128 28 L 128 42 Z" 
+        fill="#FF0033"/>
+  
+  <!-- Helmet crest / plume base -->
+  <rect x="96" y="10" width="8" height="12" fill="#FF0033"/>
+  <!-- Crest spikes -->
+  <polygon points="94,10 100,2 106,10" fill="#FF0033"/>
+  <polygon points="90,10 96,4 102,10" fill="#FF0033" opacity="0.6"/>
+  <polygon points="98,10 104,4 110,10" fill="#FF0033" opacity="0.6"/>
+
+  <!-- Visor / eye slit -->
+  <rect x="72" y="44" width="56" height="8" fill="#050505"/>
+  <rect x="74" y="45" width="52" height="6" fill="#FF0033" opacity="0.15"/>
+  <!-- Eye slit lines -->
+  <line x1="74" y1="48" x2="126" y2="48" stroke="#FF0033" stroke-width="1" opacity="0.8"/>
+  
+  <!-- Cheek guards -->
+  <path d="M 72 52 L 72 72 Q 72 80 78 85 L 85 90 L 85 52 Z" fill="#FF0033" opacity="0.9"/>
+  <path d="M 128 52 L 128 72 Q 128 80 122 85 L 115 90 L 115 52 Z" fill="#FF0033" opacity="0.9"/>
+  
+  <!-- Nose guard -->
+  <rect x="97" y="44" width="6" height="30" fill="#FF0033"/>
+  
+  <!-- Chin piece -->
+  <path d="M 85 90 L 100 100 L 115 90 L 115 85 L 100 95 L 85 85 Z" fill="#FF0033"/>
+  
+  <!-- Neck guard / bottom -->
+  <path d="M 78 88 L 100 105 L 122 88 L 122 92 L 100 110 L 78 92 Z" 
+        fill="#050505" stroke="#FF0033" stroke-width="1.5"/>
+  
+  <!-- Decorative side lines on helmet -->
+  <line x1="80" y1="52" x2="80" y2="82" stroke="#FF0033" stroke-width="1" opacity="0.4"/>
+  <line x1="120" y1="52" x2="120" y2="82" stroke="#FF0033" stroke-width="1" opacity="0.4"/>
+  
+  <!-- White highlight on dome -->
+  <path d="M 82 20 Q 100 17 118 20 L 116 26 Q 100 23 84 26 Z" fill="white" opacity="0.12"/>
+
+  <!-- TYPOGRAPHY -->
+  <!-- HADES - Main text -->
+  <text x="155" y="72" 
+        font-family="Arial Black, Impact, sans-serif" 
+        font-size="58" 
+        font-weight="900"
+        letter-spacing="6"
+        fill="white">HADES</text>
+  
+  <!-- Red underline accent -->
+  <rect x="155" y="78" width="220" height="3" fill="#FF0033"/>
+  
+  <!-- MMA - Sub text -->
+  <text x="158" y="108" 
+        font-family="Arial Black, Impact, sans-serif" 
+        font-size="28" 
+        font-weight="900"
+        letter-spacing="18"
+        fill="#FF0033">MMA</text>
+  
+  <!-- Tagline -->
+  <text x="158" y="128" 
+        font-family="Arial, sans-serif" 
+        font-size="9" 
+        font-weight="400"
+        letter-spacing="5"
+        fill="white"
+        opacity="0.45">NAGPUR'S NO.1 PROMOTION</text>
+
+  <!-- Corner decorative marks -->
+  <line x1="155" y1="115" x2="175" y2="115" stroke="#FF0033" stroke-width="1" opacity="0.4"/>
+  <line x1="355" y1="115" x2="375" y2="115" stroke="#FF0033" stroke-width="1" opacity="0.4"/>
+</svg>
