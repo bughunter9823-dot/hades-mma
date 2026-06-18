@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -35,7 +36,7 @@ export function LoadingScreen() {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.5 }}
           >
-            <img src="/logo.svg" alt="Hades MMA" style={{ height: '80px', filter: 'drop-shadow(0 0 20px rgba(255,0,51,0.5))' }} />
+            <Image src="/logo.svg" alt="Hades MMA" width={200} height={80} style={{ height: '80px', width: 'auto', filter: 'drop-shadow(0 0 20px rgba(255,0,51,0.5))' }} />
           </motion.div>
 
           {/* Progress bar */}
